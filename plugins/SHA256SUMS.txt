@@ -1,0 +1,4 @@
+8ae34c487d630ca017988715be20ad978ea3a4ee1b3d651c4e3145615492c39e  academic-starter.zip
+65652d4a952b3ca9a113f61ac8bd4e6d5a0b32de5b971f4a7a7f0a19e3a90d55  pfe-starter.zip
+ef38680bdfddd972f4fba590cd922a512298b9b9b4ff4be21f4b29589edb5d9f  word-export.zip
+d9dbe2c1486f5602c7f4d8fcdbaaed3fc1152e8770385197fbce80a8a043de44  bibtex-clean.zip

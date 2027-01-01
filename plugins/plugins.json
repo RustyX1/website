@@ -1,0 +1,54 @@
+{
+  "catalog": "rustyteX official plugin catalog",
+  "organization": "https://github.com/RustyX1",
+  "plugins": [
+    {
+      "id": "academic-starter",
+      "name": "Academic Starter Pack",
+      "version": "1.0.0",
+      "tier": "assets",
+      "kind": "pack",
+      "summary": "Adds a Conference Abstract template and a Spanish spell-check dictionary.",
+      "repo": "https://github.com/RustyX1/academic-starter",
+      "url": "https://github.com/RustyX1/academic-starter/releases/download/v1.0.0/academic-starter.zip",
+      "size": 2918,
+      "sha256": "8ae34c487d630ca017988715be20ad978ea3a4ee1b3d651c4e3145615492c39e"
+    },
+    {
+      "id": "pfe-starter",
+      "name": "University PFE & Thesis Pack",
+      "version": "1.0.0",
+      "tier": "assets",
+      "kind": "pack",
+      "summary": "Adds a University PFE / Master report template with title page, abstract, and chapter structure.",
+      "repo": "https://github.com/RustyX1/pfe-starter",
+      "url": "https://github.com/RustyX1/pfe-starter/releases/download/v1.0.0/pfe-starter.zip",
+      "size": 1930,
+      "sha256": "65652d4a952b3ca9a113f61ac8bd4e6d5a0b32de5b971f4a7a7f0a19e3a90d55"
+    },
+    {
+      "id": "word-export",
+      "name": "Export as Word (.docx)",
+      "version": "3.15",
+      "tier": "tool",
+      "kind": "exporter",
+      "summary": "Converts LaTeX and Typst projects to Microsoft Word (.docx) via Pandoc, including citations and PDF figures.",
+      "repo": "https://github.com/RustyX1/word-export",
+      "url": "https://github.com/RustyX1/word-export/releases/download/v3.15/word-export.zip",
+      "size": 327,
+      "sha256": "ef38680bdfddd972f4fba590cd922a512298b9b9b4ff4be21f4b29589edb5d9f"
+    },
+    {
+      "id": "bibtex-clean",
+      "name": "Clean & Format BibTeX",
+      "version": "1.0.0",
+      "tier": "wasm",
+      "kind": "action",
+      "summary": "Sorts and formats .bib files or checks undefined citations and duplicate keys across the project.",
+      "repo": "https://github.com/RustyX1/bibtex-clean",
+      "url": "https://github.com/RustyX1/bibtex-clean/releases/download/v1.0.0/bibtex-clean.zip",
+      "size": 12429,
+      "sha256": "d9dbe2c1486f5602c7f4d8fcdbaaed3fc1152e8770385197fbce80a8a043de44"
+    }
+  ]
+}
