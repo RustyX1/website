@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rustyteX — Fast offline LaTeX editor for Windows, Linux and macOS</title>
+  <meta name="description" content="Write LaTeX or Typst on the left and see the PDF on the right. TeX is included, it works offline without an account, and it is free.">
+  <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="/assets/rustytex.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("rustytex-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/rustytex.svg" width="24" height="24" alt="">
+        <span>rustyteX</span>
+        <span class="brand-version tabular" data-version-text>v3.1.5</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a class="nav-tab" href="/" aria-current="page">Welcome</a>
+        <a class="nav-tab" href="/plugins/">Plugins</a>
+        <a class="nav-tab" href="https://github.com/mouradbenabdallah/rustyteX" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-switch" class="sky-switch" role="switch" aria-checked="false" aria-label="Use dark theme" title="Switch light and dark theme">
+          <svg viewBox="0 0 54 28" width="54" height="28" aria-hidden="true" focusable="false">
+            <g class="sky-stars" fill="#ffffff">
+              <circle cx="9" cy="8" r="1.1"></circle>
+              <circle cx="15" cy="19" r="0.8"></circle>
+              <circle cx="20" cy="7" r="0.7"></circle>
+              <circle cx="24" cy="14" r="1.1"></circle>
+              <circle cx="10" cy="21" r="0.7"></circle>
+              <circle cx="28" cy="21" r="0.8"></circle>
+            </g>
+            <g class="sky-clouds">
+              <circle cx="28" cy="26" r="7" fill="#a4ccfa"></circle>
+              <circle cx="37" cy="24" r="8" fill="#a4ccfa"></circle>
+              <circle cx="47" cy="20" r="9" fill="#a4ccfa"></circle>
+              <circle cx="32" cy="27" r="6" fill="#fafdff"></circle>
+              <circle cx="41" cy="25" r="7" fill="#fafdff"></circle>
+              <circle cx="49" cy="22" r="8" fill="#fafdff"></circle>
+            </g>
+            <g class="sky-sun-group">
+              <circle cx="14" cy="14" r="13" fill="#78b4ff" opacity="0.28"></circle>
+              <circle cx="14" cy="14" r="10.2" fill="#f2c730"></circle>
+              <g class="sky-moon-overlay">
+                <circle cx="14" cy="14" r="10.2" fill="#cbd0da"></circle>
+                <circle cx="10.6" cy="15.2" r="2.7" fill="#969dad"></circle>
+                <circle cx="16.4" cy="10.4" r="1.7" fill="#969dad"></circle>
+                <circle cx="17.1" cy="17.8" r="2.0" fill="#969dad"></circle>
+              </g>
+            </g>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-compact header-dl" href="#download">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>Write LaTeX on the left.<br>See the PDF on the right.</h1>
+          <p class="hero-lead">The fast, offline LaTeX and Typst editor for Windows, Linux, and macOS. TeX is included, there is no account, and it is free.</p>
+          <div class="hero-actions">
+            <a id="hero-download-btn" data-primary-download class="btn btn-primary btn-lg" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustyteX-3.1.5-windows-x64-setup.exe">Download for Windows (Setup .exe)</a>
+            <a class="btn btn-secondary btn-lg" href="#download">All packages</a>
+            <a class="btn btn-ghost" href="/plugins/">Plugins</a>
+          </div>
+          <p id="hero-os-note" class="hero-meta">
+            Latest release <span class="tabular" data-version-text>v3.1.5</span> · MIT license · Downloads served from <a data-asset-link="release" href="https://github.com/mouradbenabdallah/rustyteX/releases/tag/v3.1.5">GitHub Releases</a>
+          </p>
+        </div>
+
+        <figure class="app-frame">
+          <img class="theme-img-light" src="/assets/docs/main-light.png" width="1806" height="1146" alt="rustyteX light theme showing the project files and outline on the left, LaTeX source code in the middle, and the live rendered PDF report on the right">
+          <img class="theme-img-dark" src="/assets/docs/main-dark.png" width="1806" height="1146" alt="rustyteX dark theme showing the project files and outline on the left, LaTeX source code in the middle, and the live rendered PDF report on the right">
+        </figure>
+      </div>
+    </section>
+
+    <section id="speed" class="section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Fast, also with 200 pages</h2>
+          <p class="lead">Change a word, and the chapter you are writing appears in under a second while the whole document compiles alongside it. Packages load once, and pictures are prepared only when they change.</p>
+        </div>
+
+        <div class="bench-legend" aria-label="Chart legend">
+          <span class="legend-item"><span class="swatch swatch-chapter" aria-hidden="true"></span>Your chapter</span>
+          <span class="legend-item"><span class="swatch swatch-all" aria-hidden="true"></span>All pages</span>
+          <span class="legend-item"><span class="swatch swatch-xelatex" aria-hidden="true"></span>XeLaTeX on its own</span>
+        </div>
+
+        <div class="bench-groups" role="region" aria-label="Compile time after one edit in seconds">
+          <div class="bench-group">
+            <div>
+              <div class="bench-title">50 pages</div>
+              <div class="bench-sub tabular">40 pictures</div>
+            </div>
+            <div class="bench-bars">
+              <div class="bar-row">
+                <span class="bar-label">Your chapter</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-chapter" style="width: 2.27%"></div></div>
+                <span class="bar-val bar-val-strong tabular">0.6 s</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">All pages</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-all" style="width: 4.55%"></div></div>
+                <span class="bar-val bar-val-strong tabular">1.2 s</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">XeLaTeX alone</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-xelatex" style="width: 25.38%"></div></div>
+                <span class="bar-val tabular">6.7 s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-group">
+            <div>
+              <div class="bench-title">100 pages</div>
+              <div class="bench-sub tabular">83 pictures</div>
+            </div>
+            <div class="bench-bars">
+              <div class="bar-row">
+                <span class="bar-label">Your chapter</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-chapter" style="width: 2.65%"></div></div>
+                <span class="bar-val bar-val-strong tabular">0.7 s</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">All pages</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-all" style="width: 7.58%"></div></div>
+                <span class="bar-val bar-val-strong tabular">2.0 s</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">XeLaTeX alone</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-xelatex" style="width: 50.00%"></div></div>
+                <span class="bar-val tabular">13.2 s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bench-group">
+            <div>
+              <div class="bench-title">200 pages</div>
+              <div class="bench-sub tabular">171 pictures</div>
+            </div>
+            <div class="bench-bars">
+              <div class="bar-row">
+                <span class="bar-label">Your chapter</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-chapter" style="width: 2.65%"></div></div>
+                <span class="bar-val bar-val-strong tabular">0.7 s</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">All pages</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-all" style="width: 14.02%"></div></div>
+                <span class="bar-val bar-val-strong tabular">3.7 s</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">XeLaTeX alone</span>
+                <div class="bar-track"><div class="bar-fill bar-fill-xelatex" style="width: 100%"></div></div>
+                <span class="bar-val tabular">26.4 s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-axis" aria-hidden="true">
+          <div></div>
+          <div class="axis-scale tabular">
+            <span></span>
+            <div class="axis-ticks">
+              <span>0 s</span>
+              <span>13 s</span>
+              <span>26.4 s</span>
+            </div>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="bench-notes">
+          <details>
+            <summary>How this was measured</summary>
+            <div class="details-body">
+              <p>Measured on an ordinary PC (Intel Core i5-12400F, Windows 11) with reports that contain chapters of about 11 pages, pictures, tables, formulas, a table of contents, and citations. Times are the median of eight edits in different chapters. <em>XeLaTeX on its own</em> is a single run of <code>xelatex</code> on the same report; a finished document often needs two or three runs.</p>
+              <p>The very first time a project opens, its preamble and pictures are prepared (2 to 6 seconds for the first pages, 4 to 12 seconds for all pages). Reopening a project displays the previous pages immediately.</p>
+              <div class="code-inline-block">
+                <code id="cmd-bench">cargo test --release times_reports -- --ignored --nocapture</code>
+                <button type="button" class="copy-btn" data-copy-target="cmd-bench">Copy</button>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Local files, without the setup friction</h2>
+          <p class="lead">Writing a thesis or technical report should not depend on a browser connection or a slow command-line toolchain.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col">
+            <h3>Typical setups</h3>
+            <ul class="compare-list">
+              <li><span class="compare-mark" aria-hidden="true">&minus;</span><span>Browser editors require an account, steady internet, and place your drafts on remote servers.</span></li>
+              <li><span class="compare-mark" aria-hidden="true">&minus;</span><span>Classic desktop setups require installing TeX separately and learning which engine or flags to run.</span></li>
+              <li><span class="compare-mark" aria-hidden="true">&minus;</span><span>Every small text edit re-runs the preamble and images from scratch, slowing down long reports.</span></li>
+              <li><span class="compare-mark" aria-hidden="true">&minus;</span><span>Cryptic TeX logs hide the actual mistake and blank out your preview.</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-col">
+            <h3>With rustyteX</h3>
+            <ul class="compare-list">
+              <li><span class="compare-mark compare-mark-yes" aria-hidden="true">+</span><span><strong>Offline and private:</strong> ordinary <code>.tex</code> and <code>.typ</code> files live on your computer with no account and no tracking.</span></li>
+              <li><span class="compare-mark compare-mark-yes" aria-hidden="true">+</span><span><strong>TeX included:</strong> install one package and start writing; missing LaTeX packages install in one click.</span></li>
+              <li><span class="compare-mark compare-mark-yes" aria-hidden="true">+</span><span><strong>Incremental compiling:</strong> your active chapter updates in under a second even in a 200-page report.</span></li>
+              <li><span class="compare-mark compare-mark-yes" aria-hidden="true">+</span><span><strong>Readable errors:</strong> mistakes are explained in plain words with one-click fixes while working pages stay visible.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built for writing, not fighting logs</h2>
+          <p class="lead">Switch between LaTeX source and a visual editor, edit tables like a spreadsheet, and collaborate with end-to-end encryption.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Editor workflows">
+          <button type="button" class="tab-btn" role="tab" id="tab-visual" data-view="visual" aria-selected="true" aria-controls="panel-visual">Write without seeing code</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-mistakes" data-view="mistakes" aria-selected="false" aria-controls="panel-mistakes" tabindex="-1">Mistakes in simple words</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-tables" data-view="tables" aria-selected="false" aria-controls="panel-tables" tabindex="-1">Tables and drawn symbols</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-together" data-view="together" aria-selected="false" aria-controls="panel-together" tabindex="-1">Work together</button>
+        </div>
+
+        <div id="panel-visual" class="tab-panel" role="tabpanel" aria-labelledby="tab-visual">
+          <div class="tab-layout">
+            <div class="tab-copy">
+              <h3>Visual and Code modes stay in sync</h3>
+              <p>Headings, formulas, tables, and pictures look like the finished document while you write. Switch back to raw LaTeX source at any time without converting your file.</p>
+              <ul class="tab-points">
+                <li>Double-click text to jump to the same spot in the PDF, and back again</li>
+                <li>Suggestions for commands, labels, citations, and files across the project</li>
+                <li>Also supports Typst (<code>.typ</code>) documents when Typst is installed</li>
+              </ul>
+            </div>
+            <figure class="tab-media">
+              <img class="theme-img-light" src="/assets/docs/visual-light.png" width="735" height="662" loading="lazy" alt="Visual editor mode in light theme showing a rendered heading, equation, and chart">
+              <img class="theme-img-dark" src="/assets/docs/visual-dark.png" width="735" height="662" loading="lazy" alt="Visual editor mode in dark theme showing a rendered heading, equation, and chart">
+            </figure>
+          </div>
+        </div>
+
+        <div id="panel-mistakes" class="tab-panel" role="tabpanel" aria-labelledby="tab-mistakes" hidden>
+          <div class="tab-layout">
+            <div class="tab-copy">
+              <h3>Plain explanations and one-click repairs</h3>
+              <p>Instead of dumping raw TeX console output, rustyteX shows what went wrong, where it happened, and offers a button to fix common mistakes right under the editor.</p>
+              <ul class="tab-points">
+                <li>Pages that already compile stay on screen while you fix the broken line</li>
+                <li>Missing LaTeX packages are detected and installed with one click</li>
+                <li>Safe saving never leaves half-written files behind</li>
+              </ul>
+            </div>
+            <figure class="tab-media">
+              <img class="theme-img-light" src="/assets/docs/mistakes-light.png" width="735" height="662" loading="lazy" alt="Error list below the editor in light theme with plain explanations and repair buttons">
+              <img class="theme-img-dark" src="/assets/docs/mistakes-dark.png" width="735" height="662" loading="lazy" alt="Error list below the editor in dark theme with plain explanations and repair buttons">
+            </figure>
+          </div>
+        </div>
+
+        <div id="panel-tables" class="tab-panel" role="tabpanel" aria-labelledby="tab-tables" hidden>
+          <div class="tab-layout">
+            <div class="tab-copy">
+              <h3>Spreadsheet tables and hand-drawn symbol search</h3>
+              <p>Fill in table cells like in a spreadsheet or paste directly from Excel. When you forget the command for a Greek letter or operator, draw it with your mouse or search by name.</p>
+              <ul class="tab-points">
+                <li>Add or remove rows and columns without aligning ampersands manually</li>
+                <li>Browse project images in one place or paste pictures straight into text</li>
+                <li>Spell checking and interface translations in English and French</li>
+              </ul>
+            </div>
+            <div class="tab-media-pair">
+              <figure class="tab-media">
+                <img class="theme-img-light" src="/assets/docs/table-light.png" width="735" height="662" loading="lazy" alt="Spreadsheet-style table editor in light theme">
+                <img class="theme-img-dark" src="/assets/docs/table-dark.png" width="735" height="662" loading="lazy" alt="Spreadsheet-style table editor in dark theme">
+              </figure>
+              <figure class="tab-media">
+                <img class="theme-img-light" src="/assets/docs/symbols-light.png" width="735" height="662" loading="lazy" alt="Hand-drawn summation symbol search in light theme">
+                <img class="theme-img-dark" src="/assets/docs/symbols-dark.png" width="735" height="662" loading="lazy" alt="Hand-drawn summation symbol search in dark theme">
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-together" class="tab-panel" role="tabpanel" aria-labelledby="tab-together" hidden>
+          <div class="tab-layout">
+            <div class="tab-copy">
+              <h3>Share a project without uploading it to a platform</h3>
+              <p>Choose <em>File &gt; Work together</em> to invite co-authors and see their live cursors. Every participant keeps a full local copy of the project on their own machine.</p>
+              <ul class="tab-points">
+                <li>Works directly on the same local network</li>
+                <li>Encrypted end-to-end with a key inside the invitation; relays store nothing</li>
+                <li>Built-in Git sync to clone, commit, push, and pull from GitHub, GitLab, Overleaf, or any Git server</li>
+              </ul>
+            </div>
+            <figure class="tab-media">
+              <img class="theme-img-light" src="/assets/docs/together-light.png" width="735" height="662" loading="lazy" alt="Collaborative editing view in light theme showing two collaborators' named cursors">
+              <img class="theme-img-dark" src="/assets/docs/together-dark.png" width="735" height="662" loading="lazy" alt="Collaborative editing view in dark theme showing two collaborators' named cursors">
+            </figure>
+          </div>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-item">
+            <h3>14 templates, and your own</h3>
+            <p>Start with a report, thesis, slides, lab report, homework, CV, or letter. Add university or team templates under <em>New project &gt; Add your own</em>.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Opens existing projects as they are</h3>
+            <p>Open one <code>.tex</code> file, a folder, or a ZIP archive from another editor. rustyteX detects the main file automatically and resolves BibTeX or Biber citations.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Git sync and one-click updates</h3>
+            <p>Clone, commit, push, and pull with GitHub, GitLab, Overleaf, or any Git server. Copy text across PDF pages, update in one click on Windows and Linux, or press <code>Ctrl+Shift+P</code> for the command palette.</p>
+          </div>
+          <div class="spec-item">
+            <h3>Privacy by default</h3>
+            <p>No account, no advertising, no tracking. It uses the internet only to check GitHub for a newer version number (optional under <em>Help &gt; About rustyteX</em>), or when you click to install a LaTeX package, sync with a Git server, or share a project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section-pad">
+      <div class="wrap">
+        <div class="download-head">
+          <div class="section-head">
+            <h2>Download rustyteX <span class="tabular" data-version-text>v3.1.5</span></h2>
+            <p class="lead">All installers are published and checksummed on GitHub Releases.</p>
+          </div>
+          <a data-primary-download class="btn btn-primary btn-lg" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustyteX-3.1.5-windows-x64-setup.exe">Download for Windows (Setup .exe)</a>
+        </div>
+
+        <div id="copy-live" class="sr-only" aria-live="polite"></div>
+
+        <div class="download-table" role="region" aria-label="Download packages">
+          <div class="dl-row">
+            <div class="dl-os">Windows 10 and 11</div>
+            <div class="dl-detail">
+              Setup installer (<code>windows-x64-setup.exe</code>). TeX is included, nothing else to install.
+            </div>
+            <div class="dl-size tabular" data-asset-size="windows">247.0 MB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" data-asset-link="windows" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustyteX-3.1.5-windows-x64-setup.exe">Download .exe</a>
+            </div>
+          </div>
+
+          <div class="dl-row">
+            <div class="dl-os">Ubuntu, Debian, Mint</div>
+            <div class="dl-detail">
+              <code>.deb</code> package with TeX included. Works on Ubuntu 22.04+, Debian 12+, and Linux Mint 21+.
+              <div class="dl-cmd">
+                <code id="cmd-deb">sudo apt install ./rustytex_*_amd64.deb</code>
+                <button type="button" class="copy-btn" data-copy-target="cmd-deb">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular" data-asset-size="deb">213.7 MB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" data-asset-link="deb" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustytex_3.1.5_amd64.deb">Download .deb</a>
+            </div>
+          </div>
+
+          <div class="dl-row">
+            <div class="dl-os">Fedora</div>
+            <div class="dl-detail">
+              <code>.rpm</code> package. Installs basic TeX Live and adds missing packages when you click <em>Install</em>.
+              <div class="dl-cmd">
+                <code id="cmd-rpm">sudo dnf install ./rustytex-*.x86_64.rpm</code>
+                <button type="button" class="copy-btn" data-copy-target="cmd-rpm">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular" data-asset-size="rpm">7.7 MB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" data-asset-link="rpm" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustytex-3.1.5-1.x86_64.rpm">Download .rpm</a>
+            </div>
+          </div>
+
+          <div class="dl-row">
+            <div class="dl-os">Arch Linux</div>
+            <div class="dl-detail">
+              <code>.pkg.tar.zst</code> package with TeX included.
+              <div class="dl-cmd">
+                <code id="cmd-arch">sudo pacman -U rustytex-bin-*.pkg.tar.zst</code>
+                <button type="button" class="copy-btn" data-copy-target="cmd-arch">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular" data-asset-size="arch">224.7 MB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" data-asset-link="arch" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustytex-bin-3.1.5-1-x86_64.pkg.tar.zst">Download .zst</a>
+            </div>
+          </div>
+
+          <div class="dl-row">
+            <div class="dl-os">macOS (experimental)</div>
+            <div class="dl-detail">
+              Apple Silicon (M1+), macOS 11+. TeX is included. Open once, then choose <em>System Settings &gt; Privacy &amp; Security &gt; Open Anyway</em>; if macOS says the app is damaged, run:
+              <div class="dl-cmd">
+                <code id="cmd-mac">xattr -dr com.apple.quarantine /Applications/rustyteX.app</code>
+                <button type="button" class="copy-btn" data-copy-target="cmd-mac">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular" data-asset-size="macos">459.8 MB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" data-asset-link="macos" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustyteX-3.1.5-macos.dmg">Download .dmg</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-extras">
+          <span>Portable: <a data-asset-link="winPortable" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustyteX-3.1.5-windows-x64-portable.zip">Windows .zip (<span class="tabular" data-asset-size="winPortable">323.9 MB</span>)</a> · <a data-asset-link="linuxPortable" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/rustyteX-3.1.5-linux-x64-portable.tar.xz">Linux .tar.xz (<span class="tabular" data-asset-size="linuxPortable">215.9 MB</span>)</a></span>
+          <a data-asset-link="sums" href="https://github.com/mouradbenabdallah/rustyteX/releases/download/v3.1.5/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          <a data-asset-link="release" href="https://github.com/mouradbenabdallah/rustyteX/releases/tag/v3.1.5">Release notes</a>
+        </div>
+
+        <p class="dl-note"><strong>Unsigned builds note:</strong> on Windows, SmartScreen may show a warning — choose <em>More info</em>, then <em>Run anyway</em>. On macOS, open the app once and choose <em>Open Anyway</em> under <em>System Settings &gt; Privacy &amp; Security</em>.</p>
+
+        <div class="source-block">
+          <div>
+            <h3>Build from source</h3>
+            <p>With Rust installed (and <code>gcc</code> on Linux), clone the repository and build locally.</p>
+          </div>
+          <div class="dl-cmd">
+            <code id="cmd-src">git clone https://github.com/mouradbenabdallah/rustyteX &amp;&amp; cd rustyteX &amp;&amp; cargo run --release</code>
+            <button type="button" class="copy-btn" data-copy-target="cmd-src">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>rustyteX · MIT License</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Welcome</a>
+        <a href="/plugins/">Plugins</a>
+        <a href="https://github.com/mouradbenabdallah/rustyteX" rel="noopener">GitHub</a>
+        <a href="https://github.com/RustyX1/website" rel="noopener">Website source</a>
+        <a href="https://github.com/mouradbenabdallah/rustyteX/releases/latest" rel="noopener">Releases</a>
+        <a href="https://github.com/mouradbenabdallah/rustyteX/issues" rel="noopener">Issues</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
