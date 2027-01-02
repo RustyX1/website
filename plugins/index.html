@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plugins — rustyteX</title>
-  <meta name="description" content="Optional offline plugins for rustyteX. No plugins are published yet.">
+  <meta name="description" content="Optional offline plugins for rustyteX: templates, spell-check dictionaries, Word (.docx) export via Pandoc, and sandboxed WebAssembly tools.">
   <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#202020" media="(prefers-color-scheme: dark)">
   <link rel="icon" type="image/svg+xml" href="/assets/rustytex.svg">
@@ -77,23 +77,95 @@
     <div class="page-head">
       <div class="wrap">
         <h1>Plugins</h1>
-        <p class="lead">Optional offline extensions for extra export formats, dictionaries, and tools — keeping rustyteX small and fast.</p>
+        <p class="lead">Optional offline extensions for templates, spell-check dictionaries, Word (<code>.docx</code>) export, and sandboxed WebAssembly tools — keeping rustyteX small and fast.</p>
       </div>
     </div>
 
-    <div class="empty-state-wrap">
+    <section class="section-pad">
       <div class="wrap">
-        <section class="empty-state" aria-labelledby="empty-plugins-heading">
-          <div class="empty-count tabular">0 plugins published</div>
-          <h2 id="empty-plugins-heading">No plugins are available yet</h2>
-          <p>Reviewed templates, spell-checking dictionaries, and Word (<code>.docx</code>) export will be added in the next steps so optional tools can be verified with SHA-256 and run locally offline after you agree to install them.</p>
-          <div class="empty-actions">
-            <a class="btn btn-primary" href="https://github.com/mouradbenabdallah/rustyteX/issues/23" rel="noopener">Discuss plugins on GitHub (#23)</a>
-            <a class="btn btn-secondary" href="/">Back to Welcome &amp; downloads</a>
+        <div class="section-head">
+          <h2>Reviewed catalog <span class="tabular">(4 plugins)</span></h2>
+          <p class="lead">Each plugin has its own public repository under <a href="https://github.com/RustyX1" rel="noopener">RustyX1</a>. Downloads are served directly from GitHub Releases and verified with SHA-256; external programs like Pandoc require your explicit agreement before installing.</p>
+        </div>
+
+        <div id="copy-live" class="sr-only" aria-live="polite"></div>
+
+        <div class="download-table" role="region" aria-label="Plugin packages">
+          <div class="dl-row">
+            <div class="dl-os">Academic Starter Pack<div style="font-size: 0.78rem; font-weight: 400; color: var(--color-muted); margin-top: 2px;">Asset pack · v1.0.0 · <a href="https://github.com/RustyX1/academic-starter" rel="noopener">Source</a></div></div>
+            <div class="dl-detail">
+              Adds a Conference Abstract template and a Spanish spell-check dictionary.
+              <div class="dl-cmd">
+                <code id="sha-academic-starter">sha256:8ae34c487d630ca017988715be20ad978ea3a4ee1b3d651c4e3145615492c39e</code>
+                <button type="button" class="copy-btn" data-copy-target="sha-academic-starter">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular">2.8 KB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" href="https://github.com/RustyX1/academic-starter/releases/download/v1.0.0/academic-starter.zip">Download .zip</a>
+            </div>
           </div>
-        </section>
+
+          <div class="dl-row">
+            <div class="dl-os">University PFE &amp; Thesis Pack<div style="font-size: 0.78rem; font-weight: 400; color: var(--color-muted); margin-top: 2px;">Asset pack · v1.0.0 · <a href="https://github.com/RustyX1/pfe-starter" rel="noopener">Source</a></div></div>
+            <div class="dl-detail">
+              Adds a University PFE / Master report template with title page, abstract, and chapter structure.
+              <div class="dl-cmd">
+                <code id="sha-pfe-starter">sha256:65652d4a952b3ca9a113f61ac8bd4e6d5a0b32de5b971f4a7a7f0a19e3a90d55</code>
+                <button type="button" class="copy-btn" data-copy-target="sha-pfe-starter">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular">1.9 KB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" href="https://github.com/RustyX1/pfe-starter/releases/download/v1.0.0/pfe-starter.zip">Download .zip</a>
+            </div>
+          </div>
+
+          <div class="dl-row">
+            <div class="dl-os">Export as Word (.docx)<div style="font-size: 0.78rem; font-weight: 400; color: var(--color-muted); margin-top: 2px;">External tool · v3.15 · <a href="https://github.com/RustyX1/word-export" rel="noopener">Source</a></div></div>
+            <div class="dl-detail">
+              Converts LaTeX and Typst projects to Microsoft Word (.docx) via Pandoc, including citations and PDF figures.
+              <div class="dl-cmd">
+                <code id="sha-word-export">sha256:ef38680bdfddd972f4fba590cd922a512298b9b9b4ff4be21f4b29589edb5d9f</code>
+                <button type="button" class="copy-btn" data-copy-target="sha-word-export">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular">327 B</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" href="https://github.com/RustyX1/word-export/releases/download/v3.15/word-export.zip">Download .zip</a>
+            </div>
+          </div>
+
+          <div class="dl-row">
+            <div class="dl-os">Clean &amp; Format BibTeX<div style="font-size: 0.78rem; font-weight: 400; color: var(--color-muted); margin-top: 2px;">WebAssembly · v1.0.0 · <a href="https://github.com/RustyX1/bibtex-clean" rel="noopener">Source</a></div></div>
+            <div class="dl-detail">
+              Sorts and formats .bib files or checks undefined citations and duplicate keys across the project.
+              <div class="dl-cmd">
+                <code id="sha-bibtex-clean">sha256:d9dbe2c1486f5602c7f4d8fcdbaaed3fc1152e8770385197fbce80a8a043de44</code>
+                <button type="button" class="copy-btn" data-copy-target="sha-bibtex-clean">Copy</button>
+              </div>
+            </div>
+            <div class="dl-size tabular">12.1 KB</div>
+            <div class="dl-action">
+              <a class="btn btn-secondary" href="https://github.com/RustyX1/bibtex-clean/releases/download/v1.0.0/bibtex-clean.zip">Download .zip</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-extras">
+          <span>Catalog feeds: <a href="/plugins/catalog.txt">catalog.txt</a> · <a href="/plugins/plugins.json">plugins.json</a> · <a href="/plugins/SHA256SUMS.txt">SHA256SUMS.txt</a></span>
+          <a href="https://github.com/RustyX1" rel="noopener">Browse plugins on GitHub (RustyX1)</a>
+        </div>
+
+        <div class="source-block">
+          <div>
+            <h3>How to install in rustyteX</h3>
+            <p>Open <em>Plugins &gt; Manage plugins…</em> inside rustyteX to browse and install reviewed plugins, or download a <code>.zip</code> above and choose <em>Install from ZIP…</em> for offline computers.</p>
+          </div>
+          <a class="btn btn-secondary" href="/">Back to Welcome &amp; downloads</a>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
